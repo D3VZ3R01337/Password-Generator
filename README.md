@@ -1,196 +1,149 @@
-# Advanced Password Generator & Mutator
+# Password Generator
 
-A comprehensive password security toolkit with both **CLI (Command Line Interface)** and **GUI (Graphical User Interface)** versions.
+Comprehensive utility for generating password variations and assessing simple entropy. Provides both a desktop GUI (Tkinter) and a command-line interface (CLI). The project focuses on deterministic, transparent transformations to help evaluate password robustness. Current mutation categories include Case Variations and Common Appendages.
 
-## 🚀 Features
+## Table of Contents
 
-### Both CLI & GUI Versions
-- **Password Mutator**: Generate intelligent variations of base passwords
-- **Random Generator**: Create secure random passwords
-- **Strength Analysis**: Entropy calculation and strength ratings
-- **Export Results**: Save variations and analysis to files
-- **Security First**: No implicit logging or storage
+- Project Description
+- File Structure
+- Installation and Setup
+- Usage
+- Configuration Options
+- Contribution Guidelines
+- License
 
-### Password Mutations Include
-- **Case Variations**: Different letter cases (UPPER, lower, Capitalized, aLtErNaTiNg)
-- **Common Appendages**: Years, symbols, numbers (2024, !, 123, etc.)
+## Project Description
 
-### Strength Ratings
-- **WEAK**: < 40 bits entropy - Easily crackable
-- **MEDIUM**: 40-60 bits entropy - Moderate security  
-- **STRONG**: > 60 bits entropy - Good security
+This project generates structured password variations to support evaluation workflows. It intentionally limits mutation categories to predictable, auditable transformations:
 
-## 📁 Project Structure
+- Case Variations: Uppercase/lowercase permutations that preserve characters.
+- Common Appendages: Common numerical or symbolic suffixes from an allowlist.
+
+The application estimates simple entropy and classifies strength heuristically for convenience. This is not a cryptographic analysis tool.
+
+## File Structure
 
 ```
 Password Generator/
-├── cli/                    # Command Line Interface
+├── README.md
+├── cli/
+│   ├── __pycache__/
+│   │   └── generate_passwords.cpython-310.pyc
 │   ├── generate_passwords.py
 │   └── requirements.txt
-├── gui/                    # Graphical User Interface
+├── gui/
+│   ├── __pycache__/
+│   │   └── password_generator_gui.cpython-310.pyc
 │   ├── password_generator_gui.py
 │   └── requirements.txt
-└── password_generator/     # Legacy original files (can be removed)
-    ├── README.md
-    └── requirements.txt
+├── launcher.py
+├── password_generator/
+│   ├── README.md
+│   └── requirements.txt
+└── test_gui.py
 ```
 
-## 🛠️ Installation
+### File Purpose Summary
 
-### Prerequisites
-- Python 3.8 or higher
-- pip (Python package manager)
+- `README.md`: Primary project documentation.
+- `cli/generate_passwords.py`: CLI entry point for generating variations, computing simple entropy, and printing categorized results.
+- `cli/requirements.txt`: Minimal dependencies required for CLI usage.
+- `gui/password_generator_gui.py`: Tkinter GUI application for interactive variation generation and inspection.
+- `gui/requirements.txt`: Minimal dependencies required for the GUI.
+- `launcher.py`: Convenience script to start either GUI or CLI based on environment or arguments.
+- `password_generator/README.md`: Component-level documentation and notes for internal modules.
+- `password_generator/requirements.txt`: Aggregate or shared dependency listing.
+- `test_gui.py`: Basic tests verifying GUI-related variation generation and limits.
 
-### CLI Version
+## Installation and Setup
+
+Requirements:
+
+- Python 3.10 or newer
+- Windows, macOS, or Linux with Python available in `PATH`
+
+Recommended isolated environment:
+
 ```bash
-cd cli
-pip install -r requirements.txt
+python -m venv .venv
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+# macOS/Linux (bash)
+source .venv/bin/activate
 ```
 
-### GUI Version
+Install dependencies for the GUI and CLI as needed:
+
 ```bash
-cd gui
-pip install -r requirements.txt
+# GUI dependencies
+pip install -r gui/requirements.txt
+
+# CLI dependencies
+pip install -r cli/requirements.txt
 ```
 
-## 🎯 Usage
+## Usage
 
-### 🚀 Quick Start - Launcher (Recommended)
+### GUI
+
+Launch the desktop application:
+
 ```bash
-# Run the launcher to choose GUI or CLI
+python gui/password_generator_gui.py
+```
+
+Workflow:
+
+- Enter a base password.
+- Set the maximum number of variations per category.
+- Generate variations and inspect categorized results in tabs.
+- Copy results or save as needed.
+
+### CLI
+
+Generate variations for a base password via terminal:
+
+```bash
+python cli/generate_passwords.py --password "P@ssw0rd" --max-per-category 20
+```
+
+Optional output saving:
+
+```bash
+python cli/generate_passwords.py --password "Example" --max-per-category 50 --save "output.json"
+```
+
+### Launcher
+
+Run the convenience launcher (if used in your workflow):
+
+```bash
 python launcher.py
 ```
 
-**Launcher Options:**
-1. **GUI Version** - Full-featured graphical interface
-2. **CLI Version** - Command line interface  
-3. **Install Dependencies** - Setup required packages
-4. **Exit**
+## Configuration Options
 
-### GUI Version (Graphical Interface)
+CLI options (from `cli/generate_passwords.py`):
 
-**Launch the GUI:**
-```bash
-cd gui
-python password_generator_gui.py
-```
+- `--password <string>`: Base password to mutate. Required.
+- `--max-per-category <int>`: Upper bound on variations per category. Default varies by implementation.
+- `--save <path>`: Optional path to save structured output (e.g., JSON).
 
-**Features:**
-- **Tabbed Interface**: Separate tabs for mutator, generator, and help
-- **Password Visibility Toggle**: Show/hide password input
-- **Real-time Strength Analysis**: Instant feedback on password strength
-- **Export Results**: Save all variations to text files
-- **Random Password Generator**: Create secure passwords with customizable criteria
-- **Clipboard Integration**: Copy generated passwords to clipboard
+GUI configuration:
 
-**Interactive Mode:**
-```bash
-cd cli
-python generate_passwords.py
-```
+- Base password field: Input for initial value.
+- Max variations per category: Numeric limit applied per category.
+- Category tabs: Case Variations, Common Appendages.
 
-**Command Line Arguments:**
-```bash
-# Generate variations for a base password
-python generate_passwords.py --password "MyPassword123" --max-per-category 50 --save results.txt
+## Contribution Guidelines
 
-# See all options
-python generate_passwords.py --help
-```
+1. Fork the repository.
+2. Create a feature branch per change scope.
+3. Make isolated, minimal changes consistent with existing style.
+4. Add or update tests where applicable.
+5. Ensure local execution succeeds for GUI and CLI.
+6. Submit a pull request with a clear, technical description.
 
-**Options:**
-- `--password`: Provide base password via CLI (optional, will prompt if not provided)
-- `--max-per-category`: Limit number of outputs per category (default: 100)
-- `--save`: Save results to specified text file
+## License
 
-### GUI Version (Graphical Interface)
-
-**Launch the GUI:**
-```bash
-cd gui
-python password_generator_gui.py
-```
-
-**Features:**
-- **Tabbed Interface**: Separate tabs for mutator, generator, and help
-- **Password Visibility Toggle**: Show/hide password input
-- **Real-time Strength Analysis**: Instant feedback on password strength
-- **Export Results**: Save all variations to text files
-- **Random Password Generator**: Create secure passwords with customizable criteria
-- **Clipboard Integration**: Copy generated passwords to clipboard
-
-## 🔒 Security Notes
-
-⚠️ **Important Security Considerations:**
-- **Never** use personal information in passwords
-- **Never** use the same password across multiple accounts
-- Generated passwords are **not stored** unless you explicitly save them
-- This tool is for **educational and testing purposes**
-- Consider using a **password manager** for storing passwords
-- **Entropy estimates** are heuristic and for guidance only
-
-## 🎨 GUI Features
-
-### Password Mutator Tab
-- Secure password input with visibility toggle
-- Adjustable variation limits per category
-- Categorized results in separate tabs
-- One-click result saving
-
-### Random Generator Tab  
-- Customizable password length (8-32 characters)
-- Selectable character sets (uppercase, lowercase, digits, symbols)
-- Instant strength and entropy display
-- Clipboard copy functionality
-
-### Help Tab
-- Comprehensive usage instructions
-- Security best practices
-- Strength rating explanations
-- Category descriptions
-
-## 🧪 Examples
-
-### CLI Example
-```bash
-# Generate variations for "Test2024!"
-python generate_passwords.py --password "Test2024!" --max-per-category 25
-
-# Save results to file
-python generate_passwords.py --password "MySecurePass" --save my_variations.txt
-```
-
-### GUI Example
-1. Launch: `python password_generator_gui.py`
-2. Go to "Random Generator" tab
-3. Set length to 16, enable all character sets
-4. Click "Generate Password"
-5. Copy to clipboard for use
-
-## 🛡️ Security Disclaimer
-
-This tool is designed for **educational purposes** and **password testing**. While we implement security best practices:
-
-- **No tool can guarantee password security**
-- **Entropy calculations are estimates**
-- **Always follow your organization's password policies**
-- **Use password managers for critical accounts**
-- **Never share generated passwords**
-
-## 🤝 Contributing
-
-Feel free to contribute improvements:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test both CLI and GUI versions
-5. Submit a pull request
-
-## 📄 License
-
-This project is open source. Use responsibly and in accordance with applicable laws and regulations.
-
----
-
-**Remember**: Strong password security is just one layer of defense. Always enable **two-factor authentication** when available!
+No formal license file is currently included. Unless a license is added, rights are reserved by the authors. For reuse or distribution, add an appropriate open-source license or obtain permission from the maintainers.
